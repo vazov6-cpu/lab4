@@ -1,10 +1,95 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Лабораторна робота</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Лабораторна робота №4 - Інформація про країни</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            padding: 20px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            font-size: 16px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            margin-bottom: 20px;
+            background-color: #fff;
+            cursor: pointer;
+        }
+
+        .card {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            display: none;
+        }
+
+        .card h2 {
+            margin-top: 0;
+            color: #2c3e50;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 16px;
+            margin: 10px 0;
+            color: #555;
+        }
+
+        .card img {
+            max-width: 180px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            margin-top: 15px;
+            display: block;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .error {
+            color: #e74c3c;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+    </style>
 </head>
 <body>
+
+    <h1>Country Information</h1>
+
+    <!-- Випадаючий список країн -->
+    <select id="countrySelect">
+        <option value="">Завантаження списку країн...</option>
+    </select>
+
+    <!-- Картка з деталями про обрану країну -->
+    <div id="countryCard" class="card">
+        <h2 id="countryName"></h2>
+        <p><strong>Столиця:</strong> <span id="countryCapital"></span></p>
+        <p><strong>Населення:</strong> <span id="countryPopulation"></span> осіб</p>
+        <p><strong>Площа:</strong> <span id="countryArea"></span> км²</p>
+        <p><strong>Регіон:</strong> <span id="countryRegion"></span></p>
+        <p><strong>Мови:</strong> <span id="countryLanguages"></span></p>
+        <p><strong>Валюта:</strong> <span id="countryCurrencies"></span></p>
+        <img id="countryFlag" src="" alt="Прапор">
+    </div>
+
+    <p id="errorMessage" class="error"></p>
+
+    <script src="script.js"></script>
 </body>
 </html>
