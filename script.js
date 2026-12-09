@@ -78,3 +78,69 @@ function displayCountryDetails(index) {
         countryCard.style.display = 'none';
         return;
     }
+const country = allCountriesData[index];
+    const name = country.name?.common || '—';
+
+    // 1. Назва країни
+    countryNameEl.textContent = name;
+
+    // 2. Столиця
+    countryCapitalEl.textContent = Array.isArray(country.capital) && country.capital.length
+        ? country.capital.join(', ')
+        : (country.capital || 'Немає столиці');
+
+    // 3. Населення
+    const pop = Number(country.population);
+    if (country.population !== undefined && !isNaN(pop) && pop >= 0) {
+        countryPopulationEl.textContent = pop.toLocaleString('uk-UA');
+    } else {
+        countryPopulationEl.textContent = 'Невідомо';
+    }
+
+    // 4. Площа
+    const area = Number(country.area);
+    if (!isNaN(area) && area > 0) {
+        countryAreaEl.textContent = area.toLocaleString('uk-UA');
+    } else {
+        countryAreaEl.textContent = '—';
+    }
+
+    // 5. Регіон
+    countryRegionEl.textContent = country.region || '—';
+
+    // 6. Мови
+    if (country.languages && typeof country.languages === 'object') {
+        countryLanguagesEl.textContent = Object.values(country.languages).join(', ');
+    } else {
+        countryLanguagesEl.textContent = '—';
+    }
+
+    // 7. Валюти
+    if (country.currencies && typeof country.currencies === 'object') {
+        countryCurrenciesEl.textContent = Object.values(country.currencies)
+            .map(c => `${c.name || ''} (${c.symbol || ''})`.trim())
+            .filter(Boolean)
+            .join(', ');
+    } else {
+        countryCurrenciesEl.textContent = '—';
+    }
+
+    // 8. Прапор (через CDN jsDelivr)
+    const cca2 = (country.cca2 || '').toLowerCase();
+    if (cca2) {
+        countryFlagEl.src = 'https://' + `cdn.jsdelivr.net/gh/lipis/flag-icons@7.2.3/flags/4x3/${cca2}.svg`;
+        countryFlagEl.style.display = 'block';
+    } else {
+        countryFlagEl.style.display = 'none';
+    }
+    countryFlagEl.alt = `Прапор ${name}`;
+
+    // Показуємо картку
+    countryCard.style.display = 'block';
+}
+
+countrySelect.addEventListener('change', (e) => {
+    displayCountryDetails(e.target.value);
+});
+
+loadAllCountries();
